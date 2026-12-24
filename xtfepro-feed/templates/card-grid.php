@@ -25,8 +25,10 @@ if ( $meta['show_price'] ) {
 	}
 }
 
+$xtfe_timezone = ! empty( $meta['timezone'] ) ? $meta['timezone'] : ( ! empty( $event['timezone'] ) ? $event['timezone'] : 'UTC' );
+
 // Days left display
-$xtfe_days_left_info = XTFEPRO_Feed_Shortcode::get_days_left_info( $event['start_local'], $event['timezone'] ?? '' );
+$xtfe_days_left_info = XTFEPRO_Feed_Shortcode::get_days_left_info( $event['start_local'], $xtfe_timezone );
 $xtfe_days_left_html = '';
 if ( ! empty( $xtfe_days_left_info ) ) {
 	$xtfe_days_left_html = '<span class="xtfeprofeed-badge xtfeprofeed-badge--days-left xtfeprofeed-badge--' . esc_attr( $xtfe_days_left_info['class'] ) . '">' . esc_html( $xtfe_days_left_info['text'] ) . '</span>';
@@ -79,7 +81,7 @@ if ( $meta['show_venue'] ) {
 		<?php if ( $meta['show_date'] && $event['start_local'] ) : ?>
 		<div class="xtfeprofeed-card-meta xtfeprofeed-card-date">
 			<svg class="xtfeprofeed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zm2 4h10v2H7zm0 4h7v2H7z"/></svg>
-			<?php echo esc_html( XTFEPRO_Feed_Shortcode::format_date( $event['start_local'], $event['timezone'] ) ); ?>
+			<?php echo esc_html( XTFEPRO_Feed_Shortcode::format_date( $event['start_local'], $xtfe_timezone ) ); ?>
 		</div>
 		<?php endif; ?>
 

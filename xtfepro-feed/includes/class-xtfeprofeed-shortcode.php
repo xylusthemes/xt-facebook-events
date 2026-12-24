@@ -42,6 +42,7 @@ class XTFEPRO_Feed_Shortcode {
 				'layout'      => null,
 				'time_filter' => null,
 				'cache'       => null,
+				'timezone'    => null,
 			),
 			$atts,
 			'xtfepro_live_feed'
@@ -64,6 +65,7 @@ class XTFEPRO_Feed_Shortcode {
 		if ( null !== $atts['layout'] )      $meta['layout']       = sanitize_text_field( $atts['layout'] );
 		if ( null !== $atts['time_filter'] ) $meta['time_filter']  = sanitize_text_field( $atts['time_filter'] );
 		if ( null !== $atts['cache'] )       $meta['cache_duration'] = absint( $atts['cache'] );
+		if ( null !== $atts['timezone'] )    $meta['timezone']     = sanitize_text_field( $atts['timezone'] ) ?: 'UTC';
 
 		$events = XTFEPRO_Feed_API::instance()->get_events( $feed_id );
 
@@ -297,13 +299,29 @@ class XTFEPRO_Feed_Shortcode {
 	// Static helpers used in templates
 	// -------------------------------------------------------
 
-	public static function format_date( $date_string, $timezone = '' ) {
+	public static function resolve_timezone( $timezone = 'UTC' ) {
+		$timezone = trim( (string) $timezone );
+		if ( '' === $timezone || 'UTC' === strtoupper( $timezone ) ) {
+			return new DateTimeZone( 'UTC' );
+		}
+		if ( preg_match( '/^UTC([+-])(\d+(?:\.\d+)?)$/i', $timezone, $m ) ) {
+			$sign    = $m[1];
+			$hours   = (float) $m[2];
+			$minutes = (int) round( ( $hours - floor( $hours ) ) * 60 );
+			$offset  = sprintf( '%s%02d:%02d', $sign, (int) floor( $hours ), $minutes );
+			return new DateTimeZone( $offset );
+		}
+		return new DateTimeZone( $timezone );
+	}
+
+	public static function format_date( $date_string, $timezone = 'UTC' ) {
 		if ( ! $date_string ) return '';
 		try {
 			// phpcs:disable
-			$tz = $timezone ? new DateTimeZone( $timezone ) : wp_timezone();
+			$tz = self::resolve_timezone( $timezone ?: 'UTC' );
+			$dt = new DateTime( $date_string, new DateTimeZone( 'UTC' ) );
+			$dt->setTimezone( $tz );
 			// phpcs:enable
-			$dt = new DateTime( $date_string, $tz );
 			return $dt->format( get_option( 'date_format' ) . ' · ' . get_option( 'time_format' ) );
 		} catch ( Exception $e ) {
 			return $date_string;
@@ -322,19 +340,20 @@ class XTFEPRO_Feed_Shortcode {
 		return __( 'Free', 'xt-facebook-events' );
 	}
 
-	public static function get_days_left_info( $date_string, $timezone = '' ) {
+	public static function get_days_left_info( $date_string, $timezone = 'UTC' ) {
 		if ( ! $date_string ) {
 			return null;
 		}
 		try {
 			// phpcs:disable
-			$tz = $timezone ? new DateTimeZone( $timezone ) : wp_timezone();
+			$tz = self::resolve_timezone( $timezone ?: 'UTC' );
 			// phpcs:enable
 			
 			$now = new DateTime( 'now', $tz );
 			$now->setTime( 0, 0, 0 );
 			
-			$event_date = new DateTime( $date_string, $tz );
+			$event_date = new DateTime( $date_string, new DateTimeZone( 'UTC' ) );
+			$event_date->setTimezone( $tz );
 			$event_date->setTime( 0, 0, 0 );
 			
 			$interval = $now->diff( $event_date );

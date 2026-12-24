@@ -286,6 +286,7 @@ jQuery(function ($) {
     '#xtfepro-panel-body-display input, #xtfepro-panel-body-display select, ' +
     '#xtfepro-panel-body-tickets input, #xtfepro-panel-body-tickets select, ' +
     '#xtfepro-panel-body-filters input, #xtfepro-panel-body-filters select, ' +
+    '#xtfeprofeed_timezone, ' +
     '.xtfeprofeed-layout-option:not(.xtfeprofeed-layout-pro-only)',
     triggerPreviewUpdate
   );
