@@ -4,7 +4,7 @@ Donate link: http://xylusthemes.com/
 Tags: facebook events, facebook widget, facebook feed, event calendar, events
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,7 @@ Choose from a variety of stunning, responsive layouts:
 * **Organizer Details** — Shows event creator/organizer name with link
 * **Responsive Design** — Looks great on desktop, tablet, and mobile
 * **Custom CSS** — Add your own CSS per feed for full design control
+* **Timezone Selection** — Choose a custom timezone per feed (defaults to UTC) to automatically convert and display event dates and times in your local timezone
 * **Shortcode Support** — Use `[xtfeprofeed id="FEED_ID"]` anywhere on your site
 * **Legacy Widget Support** — Classic WordPress widget for sidebars and footers
 * **Legacy Shortcode** — `[wpfb_events page_id="YOUR_PAGE_ID" max_events="10"]` still supported [(Pro)](https://xylusthemes.com/plugins/xt-facebook-events/)
@@ -172,6 +173,10 @@ Yes. Each feed has a "Hide Online Events" toggle in the Filters tab that automat
 The plugin fetches public event data from Facebook and caches it on your server. No user tracking or third-party cookies are used. Event data is displayed directly from your WordPress database cache.
 
 == Changelog ==
+
+= 2.0.1 =
+* ADDED: Timezone setting per feed (defaults to UTC) to convert and display event dates and times in the selected timezone.
+* FIXED: Event start time displaying in UTC instead of the configured timezone in Live Feed templates.
 
 = 2.0.0 =
 * ADDED: Advance Facebook Feed (Widget).
