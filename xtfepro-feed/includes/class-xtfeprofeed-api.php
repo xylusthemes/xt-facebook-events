@@ -1525,6 +1525,7 @@ class XTFEPRO_Feed_API {
 			'cache_duration'  => absint( get_post_meta( $feed_id, '_xtfeprofeed_cache_duration', true ) ?: 1440 ),
 			'auto_refresh'    => get_post_meta( $feed_id, '_xtfeprofeed_auto_refresh',    true ),
 			'custom_css'      => get_post_meta( $feed_id, '_xtfeprofeed_custom_css',      true ),
+			'timezone'        => get_post_meta( $feed_id, '_xtfeprofeed_timezone',        true ) ?: 'UTC',
 		);
 	}
 }

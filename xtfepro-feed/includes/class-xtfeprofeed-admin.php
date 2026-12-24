@@ -499,6 +499,17 @@ class XTFEPRO_Feed_Admin {
 							</p>
 						</td>
 					</tr>
+					<tr>
+						<th><label for="xtfeprofeed_timezone"><?php esc_html_e( 'Timezone', 'xt-facebook-events' ); ?></label></th>
+						<td>
+							<select id="xtfeprofeed_timezone" name="_xtfeprofeed_timezone" class="regular-text">
+								<?php echo wp_timezone_choice( $meta['timezone'] ?: 'UTC' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</select>
+							<p class="description">
+								<?php esc_html_e( 'Select the timezone to display event dates and times. Defaults to UTC.', 'xt-facebook-events' ); ?>
+							</p>
+						</td>
+					</tr>
 				</table>
 			</div>
 
@@ -554,7 +565,7 @@ class XTFEPRO_Feed_Admin {
 			'_xtfeprofeed_source_type', '_xtfeprofeed_page_id', '_xtfeprofeed_group_id', '_xtfeprofeed_event_ids', '_xtfeprofeed_ical_url',
 			'_xtfeprofeed_time_filter', '_xtfeprofeed_start_date', '_xtfeprofeed_end_date',
 			'_xtfeprofeed_layout', '_xtfeprofeed_pagination_type',
-			'_xtfeprofeed_register_label',
+			'_xtfeprofeed_register_label', '_xtfeprofeed_timezone',
 		);
 
 		$int_fields = array( '_xtfeprofeed_per_page', '_xtfeprofeed_columns' );

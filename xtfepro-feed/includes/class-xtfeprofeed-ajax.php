@@ -388,6 +388,7 @@ class XTFEPRO_Feed_AJAX {
 			'hide_online'     => ! empty( $_POST['_xtfeprofeed_hide_online'] ),
 			'start_date'      => sanitize_text_field( wp_unslash( $_POST['_xtfeprofeed_start_date'] ?? '' ) ),
 			'end_date'        => sanitize_text_field( wp_unslash( $_POST['_xtfeprofeed_end_date']   ?? '' ) ),
+			'timezone'        => sanitize_text_field( wp_unslash( $_POST['_xtfeprofeed_timezone']   ?? 'UTC' ) ) ?: 'UTC',
 			'category_id'     => '',
 			'tag_query'       => '',
 			'tags_filter'     => '',
